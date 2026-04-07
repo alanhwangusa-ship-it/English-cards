@@ -7,19 +7,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-body { 
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif; 
-    background-color: var(--bg-main); 
-    color: var(--text-dark); 
-    display: flex; justify-content: center; 
-    /* 核心修复：使用动态视口高度，防止被 iOS 底部导航栏遮挡 */
-    height: 100vh; height: 100dvh; 
-    overflow: hidden; 
-}
+/* 核心修复1：去掉 overflow: hidden，改为 min-height，让页面在极度拥挤时可以稍微上下滑动，绝对不吃内容 */
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif; background-color: var(--bg-main); color: var(--text-dark); display: flex; justify-content: center; min-height: 100vh; min-height: 100dvh; }
 
-.app-container { width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; padding: 20px 16px 30px 16px; position: relative;}
+.app-container { width: 100%; max-width: 480px; min-height: 100%; display: flex; flex-direction: column; padding: 20px 16px 30px 16px; position: relative;}
 
-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-shrink: 0; }
 .progress-container { flex: 1; margin-right: 20px; display: flex; flex-direction: column; align-items: center; }
 .progress-text { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 6px; }
 .progress-bar-bg { width: 120px; height: 4px; background: #E5E5EA; border-radius: 2px; overflow: hidden; }
@@ -35,19 +28,14 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .setting-group label { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; cursor: pointer; }
 
 /* Empty State */
-.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex: 1; }
 .done-icon { font-size: 4rem; margin-bottom: 20px; }
 .empty-state h2 { margin-bottom: 10px; }
 .retry-btn { margin-top: 20px; background: var(--primary); color: white; border: none; padding: 10px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; }
 
-/* 3D Flashcard 核心区 */
-.card-wrapper { flex: 1; perspective: 1200px; -webkit-perspective: 1200px; display: flex; align-items: center; justify-content: center; width: 100%; }
-.flashcard { 
-    width: 100%; 
-    /* 核心修复：改为自适应高度，确保留出底部按钮的空间 */
-    height: 100%; max-height: 440px; min-height: 320px;
-    position: relative; 
-}
+/* 3D Flashcard 核心兼容区 */
+.card-wrapper { flex: 1; perspective: 1200px; -webkit-perspective: 1200px; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 400px; margin-bottom: 20px; }
+.flashcard { width: 100%; height: 100%; position: relative; cursor: pointer; }
 .card-inner { 
     width: 100%; height: 100%; position: relative; 
     transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); 
@@ -60,8 +48,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
     backface-visibility: hidden; -webkit-backface-visibility: hidden; 
     border-radius: 20px; padding: 24px; display: flex; flex-direction: column; 
     box-shadow: 0 12px 32px rgba(0,0,0,0.06); 
-    /* 增加一个手型指针，提示卡片可点击 */
-    cursor: pointer; 
 }
 
 /* Front */
@@ -96,9 +82,9 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .full-btn { width: 100%; padding: 16px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
 .secondary-btn { background: var(--primary); color: #FFF; }
 
-/* Controls */
-.controls { height: 80px; display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 10px; }
-.center-action { background: var(--dark-bg); color: #FFF; padding: 16px 32px; border-radius: 30px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+/* 核心修复2：Controls (底部按钮区) 强制加 flex-shrink: 0，绝对不允许被挤压到屏幕外 */
+.controls { flex-shrink: 0; min-height: 80px; display: flex; align-items: center; justify-content: center; width: 100%; margin-top: auto; padding-bottom: 10px; }
+.center-action { background: var(--dark-bg); color: #FFF; padding: 16px 32px; border-radius: 30px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; }
 .score-buttons { display: flex; width: 100%; gap: 10px; }
 .score-btn { flex: 1; padding: 16px 0; border-radius: 16px; border: none; font-size: 0.95rem; font-weight: 700; color: #FFF; cursor: pointer; }
 .again { background: var(--c-again); } .hard { background: var(--c-hard); } .good { background: var(--c-good); } .easy { background: var(--c-easy); }
