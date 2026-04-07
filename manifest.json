@@ -1,0 +1,15 @@
+{
+  "name": "闪忆背单词",
+  "short_name": "闪忆",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#0071e3",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Anki_icon.svg/512px-Anki_icon.svg.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
