@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>闪忆 PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="progress">今日待复习: <span id="queue-count">0</span></div>
+            <label class="import-btn">
+                导入词库 (CSV)
+                <input type="file" id="csv-upload" accept=".csv" style="display: none;">
+            </label>
+        </header>
+
+        <main id="card-container" class="card-container">
+            <div id="empty-state" class="empty-state">
+                <h2>今日复习已完成！</h2>
+                <p>点击右上角导入新的 CSV 词库</p>
+            </div>
+
+            <div id="flashcard" class="flashcard hidden">
+                <div class="card-front">
+                    <h1 id="word-text">Word</h1>
+                    <button id="tts-btn" class="tts-btn">🔊</button>
+                </div>
+                
+                <div id="card-back" class="card-back hidden">
+                    <div class="phonetic" id="word-phonetic">/phonetic/</div>
+                    <div class="translation" id="word-translation">中文释义</div>
+                    <div class="divider"></div>
+                    <div class="example">
+                        <p class="en" id="word-example-en">Example sentence.</p>
+                        <p class="cn" id="word-example-cn">例句翻译。</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer id="controls" class="controls hidden">
+            <button id="btn-show-answer" class="btn-primary full-width">显示答案</button>
+            
+            <div id="score-buttons" class="score-buttons hidden">
+                <button class="btn-score btn-again" data-score="0">重来 (0)</button>
+                <button class="btn-score btn-hard" data-score="1">困难 (1)</button>
+                <button class="btn-score btn-good" data-score="2">良好 (2)</button>
+                <button class="btn-score btn-easy" data-score="3">简单 (3)</button>
+            </div>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
