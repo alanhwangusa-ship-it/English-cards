@@ -62,8 +62,11 @@
                             <div id="spell-feedback" class="spell-feedback"></div>
                         </div>
                         <div class="front-actions">
-                            <button id="tts-word-btn" class="icon-btn primary-btn">🔊</button>
-                            <p class="hint-text" id="front-cn-hint">点击发音</p>
+                            <div class="audio-group">
+                                <button id="tts-word-btn" class="icon-btn primary-btn">🔊</button>
+                                <p class="hint-text" id="front-cn-hint">点击发音</p>
+                            </div>
+                            <button id="btn-show-answer" class="full-btn center-action">查看解释 / 提交</button>
                         </div>
                     </div>
 
@@ -82,22 +85,18 @@
                             </div>
                         </div>
                         <div class="back-actions">
-                            <button id="tts-sentence-btn" class="full-btn secondary-btn">🔊 播放完整例句</button>
+                            <button id="tts-sentence-btn" class="full-btn secondary-btn" style="margin-bottom: 12px;">🔊 播放完整例句</button>
+                            <div id="score-buttons" class="score-buttons">
+                                <button class="score-btn again" data-score="0">忘记</button>
+                                <button class="score-btn hard" data-score="1">困难</button>
+                                <button class="score-btn good" data-score="2">良好</button>
+                                <button class="score-btn easy" data-score="3">简单</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
-
-        <footer id="controls" class="controls hidden">
-            <button id="btn-show-answer" class="control-btn center-action">查看解释 / 提交</button>
-            <div id="score-buttons" class="score-buttons hidden">
-                <button class="score-btn again" data-score="0">忘记</button>
-                <button class="score-btn hard" data-score="1">困难</button>
-                <button class="score-btn good" data-score="2">良好</button>
-                <button class="score-btn easy" data-score="3">简单</button>
-            </div>
-        </footer>
     </div>
     <script src="app.js"></script>
 </body>
