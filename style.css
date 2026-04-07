@@ -7,17 +7,14 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-/* 核心修复 1：强制锁定整个网页宽高，禁止任何形式的滚动溢出 */
 body { 
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif; 
-    background-color: var(--bg-main); 
-    color: var(--text-dark); 
+    background-color: var(--bg-main); color: var(--text-dark); 
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     width: 100vw; height: 100vh; height: 100dvh; 
     display: flex; justify-content: center; overflow: hidden; 
 }
 
-/* 核心修复 2：加入 iOS 底部安全区 (safe-area-inset-bottom)，防止按钮和 Home 条重叠 */
 .app-container { 
     width: 100%; max-width: 480px; height: 100%; 
     display: flex; flex-direction: column; 
@@ -33,7 +30,7 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .import-btn { background: #E5E5EA; color: var(--text-dark); padding: 8px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .icon-btn-small { background: #E5E5EA; border: none; border-radius: 50%; padding: 6px 8px; font-size: 1.1rem; cursor: pointer; }
 
-/* Settings Panel & Empty State */
+/* Settings & Empty State */
 .settings-panel { position: absolute; top: 70px; left: 16px; right: 16px; background: white; border-radius: 20px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 100; }
 .settings-panel h3 { margin-bottom: 16px; font-size: 1.1rem; }
 .setting-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -43,25 +40,13 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .empty-state h2 { margin-bottom: 10px; }
 .retry-btn { margin-top: 20px; background: var(--primary); color: white; border: none; padding: 10px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; }
 
-/* 核心修复 3：卡片区域使用 min-height: 0，这能强迫卡片在小屏幕上自动缩小，而不是把底部按钮挤跑 */
-.card-wrapper { 
-    flex: 1; min-height: 0; 
-    perspective: 1200px; -webkit-perspective: 1200px; 
-    display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; 
-}
-.flashcard { width: 100%; height: 100%; max-height: 480px; position: relative; cursor: pointer; }
-.card-inner { 
-    width: 100%; height: 100%; position: relative; 
-    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); -webkit-transition: -webkit-transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-    transform-style: preserve-3d; -webkit-transform-style: preserve-3d; 
-}
+/* 3D Flashcard */
+.card-wrapper { flex: 1; min-height: 0; perspective: 1200px; -webkit-perspective: 1200px; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; }
+/* 略微增加高度，为底部按钮留出空间 */
+.flashcard { width: 100%; height: 100%; max-height: 560px; position: relative; cursor: pointer; }
+.card-inner { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); -webkit-transition: -webkit-transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
 .flashcard.flipped .card-inner { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
-.card-front, .card-back { 
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-    backface-visibility: hidden; -webkit-backface-visibility: hidden; 
-    border-radius: 20px; padding: 24px; display: flex; flex-direction: column; 
-    box-shadow: 0 12px 32px rgba(0,0,0,0.06); 
-}
+.card-front, .card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
 
 /* Front */
 .card-front { background: #FFFFFF; align-items: center; justify-content: space-between; z-index: 2; }
@@ -69,7 +54,9 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .tag-front { color: var(--primary); opacity: 0.7; }
 .word-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
 .card-front h1 { font-size: 3rem; font-weight: 700; margin-bottom: 16px; color: #000; text-align: center; }
-.front-actions { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; }
+/* 正面底部按钮区 */
+.front-actions { width: 100%; margin-top: auto; display: flex; flex-direction: column; gap: 20px; }
+.audio-group { display: flex; flex-direction: column; align-items: center; }
 .icon-btn { width: 64px; height: 64px; border-radius: 50%; border: none; display: flex; justify-content: center; align-items: center; cursor: pointer; color: #FFF; box-shadow: 0 8px 20px rgba(90, 82, 255, 0.3); }
 .primary-btn { background: var(--primary); font-size: 1.5rem; }
 .hint-text { font-size: 0.85rem; color: #8E8E93; margin-top: 12px; font-weight: 600; text-align: center; }
@@ -91,15 +78,14 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .section-title { font-size: 0.8rem; color: var(--primary); font-weight: bold; margin-bottom: 8px; letter-spacing: 0.5px; }
 .translation-text, .example-en { font-size: 1.1rem; line-height: 1.5; margin-bottom: 6px; }
 .example-cn { font-size: 0.95rem; color: var(--text-muted); }
-.back-actions { margin-top: 16px; }
-.full-btn { width: 100%; padding: 16px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
-.secondary-btn { background: var(--primary); color: #FFF; }
 
-/* 核心修复 4：强制按钮区域固定高度，并且绝对不缩小 (flex-shrink: 0) */
-.controls { flex-shrink: 0; height: 64px; display: flex; align-items: center; justify-content: center; width: 100%; }
-.center-action { background: var(--dark-bg); color: #FFF; padding: 16px 32px; border-radius: 30px; border: none; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; height: 100%;}
-.score-buttons { display: flex; width: 100%; height: 100%; gap: 10px; }
-.score-btn { flex: 1; border-radius: 16px; border: none; font-size: 0.95rem; font-weight: 700; color: #FFF; cursor: pointer; height: 100%; }
+/* 背面底部按钮区 */
+.back-actions { width: 100%; margin-top: auto; padding-top: 16px; flex-shrink: 0; }
+.full-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.secondary-btn { background: var(--primary); color: #FFF; }
+.center-action { background: var(--dark-bg); color: #FFF; border-radius: 16px;}
+.score-buttons { display: flex; width: 100%; gap: 8px; }
+.score-btn { flex: 1; padding: 14px 0; border-radius: 12px; border: none; font-size: 0.95rem; font-weight: 700; color: #FFF; cursor: pointer; }
 .again { background: var(--c-again); } .hard { background: var(--c-hard); } .good { background: var(--c-good); } .easy { background: var(--c-easy); }
 
 /* Utilities */
