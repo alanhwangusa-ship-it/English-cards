@@ -56,7 +56,6 @@ async function init() {
         });
     });
 
-    // 点击卡片正面空白处翻页
     document.querySelector('.card-front').addEventListener('click', (e) => {
         if(e.target.closest('button') || e.target.closest('input')) return;
         if(settings.mode === 'decode' && !els.flashcard.classList.contains('flipped')) {
@@ -176,6 +175,17 @@ function renderNextWord() {
         const safeWord = currentWord.word || "";
         const safeEn = currentWord.example_en || "No example sentence.";
 
+        // --- Edge TTS 专用剧本生成器 ---
+        // 1. 去除 "1." 和 "2."，用句号替换以产生自然停顿
+        let cleanEnForTTS = safeEn.replace(/1\.\s*/g, '').replace(/2\.\s*/g, ' . ');
+        // 2. 单词3遍，例句3遍
+        let wordThreeTimes = `${safeWord}. ${safeWord}. ${safeWord}.`;
+        let sentenceThreeTimes = `${cleanEnForTTS} . ${cleanEnForTTS} . ${cleanEnForTTS}.`;
+        let ttsScript = `${wordThreeTimes} . . ${sentenceThreeTimes}`;
+        // 3. 填入隐形提词器
+        document.getElementById('tts-reader-text').innerText = ttsScript;
+        // -----------------------------
+
         if (settings.mode === 'decode') {
             els.wordText.classList.remove('hidden');
             els.wordText.innerText = safeWord;
@@ -220,8 +230,6 @@ function handleMainAction() {
             els.spellFeedback.className = "spell-feedback feedback-wrong";
         }
     }
-    
-    // 只负责翻转，不需要再管按钮的隐藏显示了
     els.flashcard.classList.add('flipped');
 }
 
@@ -253,7 +261,6 @@ async function processScore(quality) {
 
 function speak(text, isSentence = false) {
     if (!text) return;
-    
     if (isSentence && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel(); 
         const u = new SpeechSynthesisUtterance(text);
