@@ -11,7 +11,7 @@
 </head>
 <body>
     <div class="app-container">
-        <header aria-hidden="true">
+        <header>
             <div class="progress-container">
                 <span id="progress-text" class="progress-text">CARD 0 OF 0</span>
                 <div class="progress-bar-bg"><div id="progress-bar-fill" class="progress-bar-fill"></div></div>
@@ -25,7 +25,7 @@
             </div>
         </header>
 
-        <div id="settings-panel" class="settings-panel hidden" aria-hidden="true">
+        <div id="settings-panel" class="settings-panel hidden">
             <h3>学习模式设置</h3>
             <div class="setting-group">
                 <label><input type="radio" name="mode" value="decode" checked> 1. 认读模式 (解码)</label>
@@ -43,7 +43,7 @@
         </div>
 
         <main class="card-wrapper">
-            <div id="empty-state" class="empty-state hidden" aria-hidden="true">
+            <div id="empty-state" class="empty-state hidden">
                 <div class="done-icon">🌟</div>
                 <h2>今日复习完成</h2>
                 <p>点击右上角导入更多词汇，或明天再来！</p>
@@ -51,17 +51,20 @@
             </div>
 
             <div id="flashcard" class="flashcard hidden">
-                <div class="card-inner" id="card-inner">
+                
+                <div id="tts-reader-text" class="sr-only"></div>
+
+                <div class="card-inner" id="card-inner" aria-hidden="true">
                     <div class="card-front">
-                        <span class="tag-front" aria-hidden="true">FRONT</span>
+                        <span class="tag-front">FRONT</span>
                         <div class="word-content">
                             <h1 id="word-text">Word</h1>
                             <div id="cloze-sentence" class="cloze-sentence hidden"></div>
                             <div id="spelling-hint" class="spelling-hint hidden"></div>
-                            <input type="text" id="spell-input" class="spell-input hidden" placeholder="在此拼写..." autocomplete="off" autocapitalize="off" aria-hidden="true">
-                            <div id="spell-feedback" class="spell-feedback" aria-hidden="true"></div>
+                            <input type="text" id="spell-input" class="spell-input hidden" placeholder="在此拼写..." autocomplete="off" autocapitalize="off">
+                            <div id="spell-feedback" class="spell-feedback"></div>
                         </div>
-                        <div class="front-actions" aria-hidden="true">
+                        <div class="front-actions">
                             <div class="audio-group">
                                 <button id="tts-word-btn" class="icon-btn primary-btn">🔊</button>
                                 <p class="hint-text" id="front-cn-hint">点击发音</p>
@@ -71,20 +74,20 @@
                     </div>
 
                     <div class="card-back">
-                        <span class="tag-back" aria-hidden="true">BACK</span>
+                        <span class="tag-back">BACK</span>
                         <h2 class="back-word-title" id="back-word-text">word</h2>
                         <div class="back-content-scroll">
                             <div class="section chinese-element">
-                                <div class="section-title" aria-hidden="true">【定义 DEFINITION】</div>
+                                <div class="section-title">【定义 DEFINITION】</div>
                                 <div class="translation-text" id="word-translation"></div>
                             </div>
                             <div class="section">
-                                <div class="section-title" aria-hidden="true">【例句 EXAMPLE】</div>
+                                <div class="section-title">【例句 EXAMPLE】</div>
                                 <div class="example-en" id="word-example-en"></div>
                                 <div class="example-cn chinese-element" id="word-example-cn"></div>
                             </div>
                         </div>
-                        <div class="back-actions" aria-hidden="true">
+                        <div class="back-actions">
                             <button id="tts-sentence-btn" class="full-btn secondary-btn" style="margin-bottom: 12px;">🔊 播放完整例句</button>
                             <div id="score-buttons" class="score-buttons">
                                 <button class="score-btn again" data-score="0">忘记</button>
