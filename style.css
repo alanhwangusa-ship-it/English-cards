@@ -30,7 +30,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .import-btn { background: #E5E5EA; color: var(--text-dark); padding: 8px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .icon-btn-small { background: #E5E5EA; border: none; border-radius: 50%; padding: 6px 8px; font-size: 1.1rem; cursor: pointer; }
 
-/* Settings & Empty State */
 .settings-panel { position: absolute; top: 70px; left: 16px; right: 16px; background: white; border-radius: 20px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 100; }
 .settings-panel h3 { margin-bottom: 16px; font-size: 1.1rem; }
 .setting-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -40,14 +39,12 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .empty-state h2 { margin-bottom: 10px; }
 .retry-btn { margin-top: 20px; background: var(--primary); color: white; border: none; padding: 10px 24px; border-radius: 20px; font-weight: bold; cursor: pointer; }
 
-/* 3D Flashcard */
 .card-wrapper { flex: 1; min-height: 0; perspective: 1200px; -webkit-perspective: 1200px; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; }
 .flashcard { width: 100%; height: 100%; max-height: 560px; position: relative; cursor: pointer; }
 .card-inner { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); -webkit-transition: -webkit-transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
 .flashcard.flipped .card-inner { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
 .card-front, .card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
 
-/* Front */
 .card-front { background: #FFFFFF; align-items: center; justify-content: space-between; z-index: 2; }
 .tag-front, .tag-back { position: absolute; right: 20px; top: 20px; font-size: 0.7rem; font-weight: bold; letter-spacing: 1px; }
 .tag-front { color: var(--primary); opacity: 0.7; }
@@ -59,7 +56,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .primary-btn { background: var(--primary); font-size: 1.5rem; }
 .hint-text { font-size: 0.85rem; color: #8E8E93; margin-top: 12px; font-weight: 600; text-align: center; }
 
-/* Spelling Inputs */
 .spell-input { width: 85%; border: none; border-bottom: 2px solid var(--primary); background: transparent; font-size: 1.8rem; text-align: center; padding: 8px; margin-top: 10px; outline: none; color: var(--text-dark); }
 .spell-feedback { margin-top: 15px; font-weight: bold; font-size: 1.1rem; }
 .feedback-correct { color: var(--c-good); }
@@ -67,7 +63,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .cloze-sentence { font-size: 1.1rem; line-height: 1.5; padding: 0 10px; text-align: center; margin-bottom: 15px; }
 .spelling-hint { font-family: monospace; font-size: 1.5rem; letter-spacing: 4px; color: var(--primary); margin-bottom: 10px; }
 
-/* Back */
 .card-back { background: var(--dark-bg); color: var(--text-light); transform: rotateY(180deg); -webkit-transform: rotateY(180deg); text-align: left; }
 .tag-back { color: var(--text-muted); }
 .back-word-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #38383A; }
@@ -77,7 +72,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .translation-text, .example-en { font-size: 1.1rem; line-height: 1.5; margin-bottom: 6px; }
 .example-cn { font-size: 0.95rem; color: var(--text-muted); }
 
-/* Back Actions */
 .back-actions { width: 100%; margin-top: auto; padding-top: 16px; flex-shrink: 0; }
 .full-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
 .secondary-btn { background: var(--primary); color: #FFF; }
@@ -86,6 +80,17 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .score-btn { flex: 1; padding: 14px 0; border-radius: 12px; border: none; font-size: 0.95rem; font-weight: 700; color: #FFF; cursor: pointer; }
 .again { background: var(--c-again); } .hard { background: var(--c-hard); } .good { background: var(--c-good); } .easy { background: var(--c-easy); }
 
-/* 这句最关键：Edge 会无视所有带 display: none 的内容 */
 .hidden { display: none !important; }
 .chinese-element.hidden-by-user { display: none !important; }
+
+/* 纯净台词板排版 */
+#edge-tts-mode {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #FFFFFF; z-index: 9999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 30px; text-align: center; cursor: pointer;
+}
+.tts-word-group h1 { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+.tts-divider { width: 60px; height: 4px; background: #E5E5EA; margin: 30px 0; border-radius: 2px;}
+.tts-sentence-group p { font-size: 1.2rem; color: var(--text-dark); line-height: 1.6; margin-bottom: 20px; font-weight: 600;}
+.exit-tip { position: absolute; bottom: 40px; font-size: 0.9rem; color: #CCC; }
