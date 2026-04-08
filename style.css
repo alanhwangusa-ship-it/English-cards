@@ -42,7 +42,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 
 /* 3D Flashcard */
 .card-wrapper { flex: 1; min-height: 0; perspective: 1200px; -webkit-perspective: 1200px; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 20px; }
-/* 略微增加高度，为底部按钮留出空间 */
 .flashcard { width: 100%; height: 100%; max-height: 560px; position: relative; cursor: pointer; }
 .card-inner { width: 100%; height: 100%; position: relative; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); -webkit-transition: -webkit-transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
 .flashcard.flipped .card-inner { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
@@ -54,7 +53,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .tag-front { color: var(--primary); opacity: 0.7; }
 .word-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
 .card-front h1 { font-size: 3rem; font-weight: 700; margin-bottom: 16px; color: #000; text-align: center; }
-/* 正面底部按钮区 */
 .front-actions { width: 100%; margin-top: auto; display: flex; flex-direction: column; gap: 20px; }
 .audio-group { display: flex; flex-direction: column; align-items: center; }
 .icon-btn { width: 64px; height: 64px; border-radius: 50%; border: none; display: flex; justify-content: center; align-items: center; cursor: pointer; color: #FFF; box-shadow: 0 8px 20px rgba(90, 82, 255, 0.3); }
@@ -79,7 +77,7 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .translation-text, .example-en { font-size: 1.1rem; line-height: 1.5; margin-bottom: 6px; }
 .example-cn { font-size: 0.95rem; color: var(--text-muted); }
 
-/* 背面底部按钮区 */
+/* Back Actions */
 .back-actions { width: 100%; margin-top: auto; padding-top: 16px; flex-shrink: 0; }
 .full-btn { width: 100%; padding: 14px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
 .secondary-btn { background: var(--primary); color: #FFF; }
@@ -91,3 +89,9 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 /* Utilities */
 .hidden { display: none !important; }
 .chinese-element.hidden-by-user { display: none !important; }
+
+/* TTS 隐形空间 (屏蔽干扰) */
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
+}
