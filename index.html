@@ -10,7 +10,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
 <body>
-    <div class="app-container">
+    <div id="edge-tts-mode" class="hidden" onclick="exitTTSMode()">
+        <h1 id="tts-word-1"></h1>
+        <p id="tts-word-2" class="tts-word"></p>
+        <p id="tts-word-3" class="tts-word"></p>
+        <div class="tts-divider"></div>
+        <p id="tts-en-1" class="tts-sentence"></p>
+        <p id="tts-en-2" class="tts-sentence"></p>
+        <p id="tts-en-3" class="tts-sentence"></p>
+        <div class="exit-tip">（听完后，点击屏幕任意处返回）</div>
+    </div>
+
+    <div class="app-container" id="main-app">
         <header>
             <div class="progress-container">
                 <span id="progress-text" class="progress-text">CARD 0 OF 0</span>
@@ -51,10 +62,7 @@
             </div>
 
             <div id="flashcard" class="flashcard hidden">
-                
-                <div id="tts-reader-text" class="sr-only"></div>
-
-                <div class="card-inner" id="card-inner" aria-hidden="true">
+                <div class="card-inner" id="card-inner">
                     <div class="card-front">
                         <span class="tag-front">FRONT</span>
                         <div class="word-content">
@@ -66,8 +74,11 @@
                         </div>
                         <div class="front-actions">
                             <div class="audio-group">
-                                <button id="tts-word-btn" class="icon-btn primary-btn">🔊</button>
-                                <p class="hint-text" id="front-cn-hint">点击发音</p>
+                                <div class="btn-row" style="display:flex; gap:16px; margin-bottom:8px;">
+                                    <button id="tts-word-btn" class="icon-btn primary-btn">🔊</button>
+                                    <button id="edge-tts-btn" class="icon-btn" style="background:#1C1C1E; font-size:1.4rem;">🎧</button>
+                                </div>
+                                <p class="hint-text" id="front-cn-hint">右侧黑键：开启防干扰连续朗读</p>
                             </div>
                             <button id="btn-show-answer" class="full-btn center-action">查看解释 / 提交</button>
                         </div>
