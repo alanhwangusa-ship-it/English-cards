@@ -86,19 +86,6 @@ header { display: flex; justify-content: space-between; align-items: center; mar
 .score-btn { flex: 1; padding: 14px 0; border-radius: 12px; border: none; font-size: 0.95rem; font-weight: 700; color: #FFF; cursor: pointer; }
 .again { background: var(--c-again); } .hard { background: var(--c-hard); } .good { background: var(--c-good); } .easy { background: var(--c-easy); }
 
-/* Utilities */
+/* 这句最关键：Edge 会无视所有带 display: none 的内容 */
 .hidden { display: none !important; }
 .chinese-element.hidden-by-user { display: none !important; }
-
-/* 纯净台词板样式 */
-#edge-tts-mode {
-    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    background: #FFFFFF; z-index: 9999;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding: 30px; text-align: center; cursor: pointer;
-}
-#edge-tts-mode h1 { font-size: 4rem; color: var(--primary); margin-bottom: 10px; }
-.tts-word { font-size: 2rem; color: var(--text-muted); margin-bottom: 5px; }
-.tts-divider { width: 60px; height: 4px; background: #E5E5EA; margin: 30px 0; border-radius: 2px;}
-.tts-sentence { font-size: 1.4rem; color: var(--text-dark); line-height: 1.6; margin-bottom: 20px; font-weight: 600;}
-.exit-tip { position: absolute; bottom: 40px; font-size: 0.9rem; color: #CCC; }
