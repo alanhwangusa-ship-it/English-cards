@@ -29,7 +29,7 @@ const els = {
     exampleCn: document.getElementById('word-example-cn'),
     btnShow: document.getElementById('btn-show-answer'),
     mainApp: document.getElementById('main-app'),
-    ttsBoard: document.getElementById('tts-board')
+    ttsMode: document.getElementById('edge-tts-mode')
 };
 
 let currentQueue = [];
@@ -51,7 +51,7 @@ async function init() {
     document.getElementById('tts-word-btn').addEventListener('click', (e) => { e.stopPropagation(); if(currentWord) speak(currentWord.word); });
     document.getElementById('tts-sentence-btn').addEventListener('click', (e) => { e.stopPropagation(); if(currentWord) speak(currentWord.example_en, true); });
     
-    // 黑耳机按钮：切换到纯净朗读
+    // 黑键触发：釜底抽薪
     document.getElementById('edge-tts-btn').addEventListener('click', (e) => {
         e.stopPropagation();
         enterTTSMode();
@@ -87,40 +87,46 @@ function saveSettings() {
     renderNextWord(); 
 }
 
-// ============== 核心功能：纯净 TTS 排版逻辑 ==============
+// ==========================================
+// 终极绝招：物理抽离DOM树
+// ==========================================
 function enterTTSMode() {
     if(!currentWord) return;
     const safeWord = currentWord.word || "";
     const safeEn = currentWord.example_en || "";
     
-    // 逻辑：删除 "1."，把 "2." 替换为一个独立的句号 " . " 让 Edge 强制停顿
+    // 把 1. 和 2. 替换为句号，强迫 Edge TTS 进行呼吸停顿
     let cleanEn = safeEn.replace(/1\.\s*/g, '').replace(/2\.\s*/g, ' . ');
 
-    // 动态生成三遍单词和三遍例句，放入标准的 p 标签里，Edge 最喜欢读这种结构
-    let html = `
-        <h1 style="font-size:3rem; color:var(--primary); margin:0;">${safeWord}</h1>
-        <h1 style="font-size:3rem; color:var(--primary); margin:0;">${safeWord}</h1>
-        <h1 style="font-size:3rem; color:var(--primary); margin:0;">${safeWord}</h1>
-        
-        <hr style="border:none; border-top:2px solid #E5E5EA; margin: 30px 40px;">
-        
-        <p style="font-size:1.4rem; font-weight:600; line-height:1.5;">${cleanEn}</p>
-        <p style="font-size:1.4rem; font-weight:600; line-height:1.5;">${cleanEn}</p>
-        <p style="font-size:1.4rem; font-weight:600; line-height:1.5;">${cleanEn}</p>
-    `;
+    // 句号能让发音员念完单词后停顿一下，不至于像机关枪
+    document.getElementById('tts-word-1').innerText = safeWord + ".";
+    document.getElementById('tts-word-2').innerText = safeWord + ".";
+    document.getElementById('tts-word-3').innerText = safeWord + ".";
 
-    document.getElementById('tts-content-box').innerHTML = html;
+    document.getElementById('tts-en-1').innerText = cleanEn;
+    document.getElementById('tts-en-2').innerText = cleanEn;
+    document.getElementById('tts-en-3').innerText = cleanEn;
 
-    // 物理切换：把花里胡哨的页面彻底 display:none，只留下纯文本
-    els.mainApp.classList.add('hidden');
-    els.ttsBoard.classList.remove('hidden');
+    // 核心魔法：把整个主程序从网页物理摘除，用一个透明的“占位符”替代
+    const placeholder = document.createElement('div');
+    placeholder.id = 'app-placeholder';
+    els.mainApp.replaceWith(placeholder);
+    
+    // 显示纯净台词板
+    els.ttsMode.classList.remove('hidden');
 }
 
+// 退出剧本模式，完璧归赵
 window.exitTTSMode = function() {
-    els.ttsBoard.classList.add('hidden');
-    els.mainApp.classList.remove('hidden');
+    const placeholder = document.getElementById('app-placeholder');
+    if(placeholder) {
+        // 把主程序放回原来的位置
+        placeholder.replaceWith(els.mainApp);
+    }
+    els.ttsMode.classList.add('hidden');
 }
-// ========================================================
+// ==========================================
+
 
 async function handleFileUpload(event) {
     const file = event.target.files[0];
@@ -213,6 +219,8 @@ function renderNextWord() {
         els.clozeSentence.classList.add('hidden');
         els.spellingHint.classList.add('hidden');
         els.spellInput.classList.add('hidden');
+        
+        els.frontCnHint.innerText = settings.showChinese ? "点击发音 / 右侧开启沉浸朗读" : "点击发音 / 右侧开启沉浸朗读";
 
         const safeWord = currentWord.word || "";
         const safeEn = currentWord.example_en || "No example sentence.";
