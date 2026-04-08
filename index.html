@@ -6,21 +6,10 @@
     <title>闪忆 PWA</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.staticfile.net/dexie/3.2.4/dexie.min.js"></script>
+    <script src="https://cdn.staticfile.net/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
 <body>
-    <div id="edge-tts-mode" class="hidden" onclick="exitTTSMode()">
-        <h1 id="tts-word-1"></h1>
-        <p id="tts-word-2" class="tts-word"></p>
-        <p id="tts-word-3" class="tts-word"></p>
-        <div class="tts-divider"></div>
-        <p id="tts-en-1" class="tts-sentence"></p>
-        <p id="tts-en-2" class="tts-sentence"></p>
-        <p id="tts-en-3" class="tts-sentence"></p>
-        <div class="exit-tip">（听完后，点击屏幕任意处返回）</div>
-    </div>
-
     <div class="app-container" id="main-app">
         <header>
             <div class="progress-container">
@@ -78,7 +67,7 @@
                                     <button id="tts-word-btn" class="icon-btn primary-btn">🔊</button>
                                     <button id="edge-tts-btn" class="icon-btn" style="background:#1C1C1E; font-size:1.4rem;">🎧</button>
                                 </div>
-                                <p class="hint-text" id="front-cn-hint">右侧黑键：开启防干扰连续朗读</p>
+                                <p class="hint-text" id="front-cn-hint">右侧黑键：开启纯净朗读</p>
                             </div>
                             <button id="btn-show-answer" class="full-btn center-action">查看解释 / 提交</button>
                         </div>
@@ -112,6 +101,13 @@
             </div>
         </main>
     </div>
+
+    <div class="app-container hidden" id="tts-board" onclick="exitTTSMode()" style="justify-content: center; align-items: center; text-align: center; cursor: pointer;">
+        <div id="tts-content-box" style="width: 100%; display: flex; flex-direction: column; gap: 20px;">
+            </div>
+        <div style="margin-top: 50px; font-size: 0.95rem; color: #8E8E93; font-weight: bold;">( 听完后，点击屏幕任意处返回打分 )</div>
+    </div>
+
     <script src="app.js"></script>
 </body>
 </html>
