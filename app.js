@@ -27,7 +27,9 @@ const els = {
     translation: document.getElementById('word-translation'),
     exampleEn: document.getElementById('word-example-en'),
     exampleCn: document.getElementById('word-example-cn'),
-    btnShow: document.getElementById('btn-show-answer')
+    btnShow: document.getElementById('btn-show-answer'),
+    mainApp: document.getElementById('main-app'),
+    ttsMode: document.getElementById('edge-tts-mode')
 };
 
 let currentQueue = [];
@@ -46,8 +48,15 @@ async function init() {
     
     els.spellInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleMainAction(); });
 
+    // 原来的发音键
     document.getElementById('tts-word-btn').addEventListener('click', (e) => { e.stopPropagation(); if(currentWord) speak(currentWord.word); });
     document.getElementById('tts-sentence-btn').addEventListener('click', (e) => { e.stopPropagation(); if(currentWord) speak(currentWord.example_en, true); });
+    
+    // 新增：黑色的耳机键，开启纯净台词板
+    document.getElementById('edge-tts-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterTTSMode();
+    });
     
     document.querySelectorAll('.score-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -77,6 +86,33 @@ function saveSettings() {
     localStorage.setItem('showChinese', settings.showChinese);
     els.settingsPanel.classList.add('hidden');
     renderNextWord(); 
+}
+
+// 开启纯净剧本模式
+function enterTTSMode() {
+    if(!currentWord) return;
+    const safeWord = currentWord.word || "";
+    const safeEn = currentWord.example_en || "";
+    
+    // 把 "1." 和 "2." 替换成逗号产生停顿
+    let cleanEn = safeEn.replace(/1\.\s*/g, '').replace(/2\.\s*/g, ' , ');
+
+    document.getElementById('tts-word-1').innerText = safeWord;
+    document.getElementById('tts-word-2').innerText = safeWord;
+    document.getElementById('tts-word-3').innerText = safeWord;
+
+    document.getElementById('tts-en-1').innerText = cleanEn;
+    document.getElementById('tts-en-2').innerText = cleanEn;
+    document.getElementById('tts-en-3').innerText = cleanEn;
+
+    els.mainApp.classList.add('hidden');
+    els.ttsMode.classList.remove('hidden');
+}
+
+// 退出剧本模式
+window.exitTTSMode = function() {
+    els.ttsMode.classList.add('hidden');
+    els.mainApp.classList.remove('hidden');
 }
 
 async function handleFileUpload(event) {
@@ -170,21 +206,12 @@ function renderNextWord() {
         els.clozeSentence.classList.add('hidden');
         els.spellingHint.classList.add('hidden');
         els.spellInput.classList.add('hidden');
-        els.frontCnHint.innerText = settings.showChinese ? currentWord.translation : "点击发音";
+        
+        // 当关闭中文时，给一点简单的提示
+        els.frontCnHint.innerText = settings.showChinese ? "点击发音 / 右侧开启沉浸朗读" : "点击发音 / 右侧开启沉浸朗读";
 
         const safeWord = currentWord.word || "";
         const safeEn = currentWord.example_en || "No example sentence.";
-
-        // --- Edge TTS 专用剧本生成器 ---
-        // 1. 去除 "1." 和 "2."，用句号替换以产生自然停顿
-        let cleanEnForTTS = safeEn.replace(/1\.\s*/g, '').replace(/2\.\s*/g, ' . ');
-        // 2. 单词3遍，例句3遍
-        let wordThreeTimes = `${safeWord}. ${safeWord}. ${safeWord}.`;
-        let sentenceThreeTimes = `${cleanEnForTTS} . ${cleanEnForTTS} . ${cleanEnForTTS}.`;
-        let ttsScript = `${wordThreeTimes} . . ${sentenceThreeTimes}`;
-        // 3. 填入隐形提词器
-        document.getElementById('tts-reader-text').innerText = ttsScript;
-        // -----------------------------
 
         if (settings.mode === 'decode') {
             els.wordText.classList.remove('hidden');
